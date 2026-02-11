@@ -31,13 +31,6 @@ function validateStep(i) {
   inputs.forEach(input => {
     console.log(input.type)
     clearErr(input)
-
-    if(!input.value.trim() && i < 0 ) {
-      showErr(input , messages.required)
-      valid =false
-      return
-    }
-
     if (i === 0) {
       // validate email
       if (input.type == 'email'){
@@ -71,6 +64,10 @@ function validateStep(i) {
           valid =false
         }
       }
+    } else if(!input.value.trim()) {
+      showErr(input , messages.required)
+      valid =false
+      return
     }
   })
   return valid
